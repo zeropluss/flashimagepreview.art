@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash Image Preview Demo Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .game-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 580px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .game-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .preview-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .preview-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .preview-card:hover {
+            transform: scale(1.05);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .preview-card.active {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        .preview-image {
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .preview-card:nth-child(1) .preview-image {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            animation-delay: 0s;
+        }
+        
+        .preview-card:nth-child(2) .preview-image {
+            background: linear-gradient(45deg, #4ecdc4, #45b7d1);
+            animation-delay: 0.5s;
+        }
+        
+        .preview-card:nth-child(3) .preview-image {
+            background: linear-gradient(45deg, #96ceb4, #ffeaa7);
+            animation-delay: 1s;
+        }
+        
+        .preview-card:nth-child(4) .preview-image {
+            background: linear-gradient(45deg, #fd79a8, #fdcb6e);
+            animation-delay: 1.5s;
+        }
+        
+        .preview-card:nth-child(5) .preview-image {
+            background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+            animation-delay: 2s;
+        }
+        
+        .preview-card:nth-child(6) .preview-image {
+            background: linear-gradient(45deg, #00b894, #55a3ff);
+            animation-delay: 2.5s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .preview-title {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .preview-desc {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+        
+        .main-display {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .main-image {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: pulse 2s ease-in-out infinite;
+            transition: all 0.5s ease;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .main-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .main-desc {
+            font-size: 14px;
+            opacity: 0.9;
+            text-align: center;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .score {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 1s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        .footer-text {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 15px;
+        }
+        
+        @media (max-width: 480px) {
+            .preview-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .game-container {
+                padding: 15px;
+                margin: 10px;
+            }
+            
+            .main-image {
+                width: 100px;
+                height: 100px;
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1 class="game-title">🎮 Flash Image Preview Demo</h1>
+        
+        <div class="preview-gallery">
+            <div class="preview-card active" data-type="photo" data-title="Photo Gallery" data-desc="Interactive photo slideshow">
+                <div class="preview-image">📸</div>
+                <div class="preview-title">Photo Gallery</div>
+                <div class="preview-desc">Interactive slideshow</div>
+            </div>
+            <div class="preview-card" data-type="animation" data-title="Animation Studio" data-desc="Create smooth animations">
+                <div class="preview-image">🎬</div>
+                <div class="preview-title">Animation</div>
+                <div class="preview-desc">Smooth transitions</div>
+            </div>
+            <div class="preview-card" data-type="effects" data-title="Visual Effects" data-desc="Add stunning effects">
+                <div class="preview-image">✨</div>
+                <div class="preview-title">Effects</div>
+                <div class="preview-desc">Stunning visuals</div>
+            </div>
+            <div class="preview-card" data-type="editor" data-title="Image Editor" data-desc="Professional editing tools">
+                <div class="preview-image">🎨</div>
+                <div class="preview-title">Editor</div>
+                <div class="preview-desc">Pro editing tools</div>
+            </div>
+            <div class="preview-card" data-type="generator" data-title="AI Generator" data-desc="AI-powered creation">
+                <div class="preview-image">🤖</div>
+                <div class="preview-title">AI Generator</div>
+                <div class="preview-desc">AI-powered tools</div>
+            </div>
+            <div class="preview-card" data-type="export" data-title="Export Tools" data-desc="Multiple format support">
+                <div class="preview-image">💾</div>
+                <div class="preview-title">Export</div>
+                <div class="preview-desc">Multiple formats</div>
+            </div>
+        </div>
+        
+        <div class="main-display">
+            <div class="main-image">📸</div>
+            <div class="main-title">Photo Gallery</div>
+            <div class="main-desc">Create interactive photo slideshows with smooth transitions and professional effects.</div>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn" onclick="playDemo()">▶ Preview</button>
+            <button class="control-btn" onclick="randomize()">🎲 Random</button>
+            <button class="control-btn" onclick="createNew()">🆕 Create</button>
+        </div>
+        
+        <div class="score">🏆 Tools Used: <span id="score">1</span></div>
+        
+        <div class="footer-text">
+            Click different tools to explore Flash Image Preview features!
+        </div>
+    </div>
+
+    <script>
+        let score = 1;
+        let currentType = 'photo';
+        
+        const toolData = {
+            photo: {
+                emoji: '📸',
+                title: 'Photo Gallery',
+                desc: 'Create interactive photo slideshows with smooth transitions and professional effects.',
+                gradient: 'linear-gradient(45deg, #ff6b6b, #ffa500)'
+            },
+            animation: {
+                emoji: '🎬',
+                title: 'Animation Studio',
+                desc: 'Build stunning animations with customizable timing, effects and motion graphics.',
+                gradient: 'linear-gradient(45deg, #4ecdc4, #45b7d1)'
+            },
+            effects: {
+                emoji: '✨',
+                title: 'Visual Effects',
+                desc: 'Add spectacular visual effects, filters and enhancements to your images.',
+                gradient: 'linear-gradient(45deg, #96ceb4, #ffeaa7)'
+            },
+            editor: {
+                emoji: '🎨',
+                title: 'Image Editor',
+                desc: 'Professional image editing tools with layers, brushes and advanced features.',
+                gradient: 'linear-gradient(45deg, #fd79a8, #fdcb6e)'
+            },
+            generator: {
+                emoji: '🤖',
+                title: 'AI Generator',
+                desc: 'Leverage artificial intelligence to create and enhance images automatically.',
+                gradient: 'linear-gradient(45deg, #6c5ce7, #a29bfe)'
+            },
+            export: {
+                emoji: '💾',
+                title: 'Export Tools',
+                desc: 'Export your creations in multiple formats optimized for web and mobile.',
+                gradient: 'linear-gradient(45deg, #00b894, #55a3ff)'
+            }
+        };
+        
+        // Initialize event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.preview-card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    selectTool(this);
+                });
+            });
+            
+            // Create sparkle effects
+            createSparkles();
+            setInterval(createSparkles, 3000);
+        });
+        
+        function selectTool(card) {
+            // Remove active class from all cards
+            document.querySelectorAll('.preview-card').forEach(c => c.classList.remove('active'));
+            
+            // Add active class to clicked card
+            card.classList.add('active');
+            
+            // Get tool data
+            const type = card.dataset.type;
+            const tool = toolData[type];
+            
+            if (tool && type !== currentType) {
+                // Update main display
+                const mainImage = document.querySelector('.main-image');
+                const mainTitle = document.querySelector('.main-title');
+                const mainDesc = document.querySelector('.main-desc');
+                
+                mainImage.textContent = tool.emoji;
+                mainImage.style.background = tool.gradient;
+                mainTitle.textContent = tool.title;
+                mainDesc.textContent = tool.desc;
+                
+                // Update score
+                score++;
+                document.getElementById('score').textContent = score;
+                
+                currentType = type;
+                
+                // Add animation effect
+                mainImage.style.transform = 'scale(0.8)';
+                setTimeout(() => {
+                    mainImage.style.transform = 'scale(1)';
+                }, 150);
+            }
+        }
+        
+        function playDemo() {
+            const mainImage = document.querySelector('.main-image');
+            const controls = document.querySelectorAll('.control-btn');
+            
+            // Disable buttons temporarily
+            controls.forEach(btn => btn.style.opacity = '0.5');
+            
+            // Play animation
+            mainImage.style.animation = 'none';
+            setTimeout(() => {
+                mainImage.style.animation = 'pulse 0.5s ease-in-out 3';
+            }, 50);
+            
+            // Create success effect
+            createSuccessSparkles();
+            
+            // Re-enable buttons
+            setTimeout(() => {
+                controls.forEach(btn => btn.style.opacity = '1');
+            }, 1500);
+        }
+        
+        function randomize() {
+            const types = Object.keys(toolData);
+            const randomType = types[Math.floor(Math.random() * types.length)];
+            const randomCard = document.querySelector(`[data-type="${randomType}"]`);
+            
+            if (randomCard) {
+                selectTool(randomCard);
+            }
+        }
+        
+        function createNew() {
+            // Simulate creating new project
+            const mainTitle = document.querySelector('.main-title');
+            const originalTitle = mainTitle.textContent;
+            
+            mainTitle.textContent = '🚀 Creating...';
+            
+            setTimeout(() => {
+                mainTitle.textContent = originalTitle + ' (New)';
+                setTimeout(() => {
+                    mainTitle.textContent = originalTitle;
+                }, 1000);
+            }, 1000);
+            
+            score++;
+            document.getElementById('score').textContent = score;
+        }
+        
+        function createSparkles() {
+            const container = document.querySelector('.game-container');
+            
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() * 1 + 's';
+                    
+                    container.appendChild(sparkle);
+                    
+                    setTimeout(() => {
+                        sparkle.remove();
+                    }, 1000);
+                }, i * 200);
+            }
+        }
+        
+        function createSuccessSparkles() {
+            const mainDisplay = document.querySelector('.main-display');
+            
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.backgroundColor = '#fff';
+                    sparkle.style.width = '6px';
+                    sparkle.style.height = '6px';
+                    
+                    mainDisplay.appendChild(sparkle);
+                    
+                    setTimeout(() => {
+                        sparkle.remove();
+                    }, 1000);
+                }, i * 100);
+            }
+        }
+        
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            switch(e.key) {
+                case ' ':
+                    e.preventDefault();
+                    playDemo();
+                    break;
+                case 'r':
+                    randomize();
+                    break;
+                case 'n':
+                    createNew();
+                    break;
+                case 'ArrowLeft':
+                case 'ArrowRight':
+                    const cards = document.querySelectorAll('.preview-card');
+                    const activeIndex = Array.from(cards).findIndex(card => card.classList.contains('active'));
+                    let newIndex;
+                    
+                    if (e.key === 'ArrowLeft') {
+                        newIndex = activeIndex > 0 ? activeIndex - 1 : cards.length - 1;
+                    } else {
+                        newIndex = activeIndex < cards.length - 1 ? activeIndex + 1 : 0;
+                    }
+                    
+                    selectTool(cards[newIndex]);
+                    break;
+            }
+        });
+    </script>
+</body>
+</html>
