@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid Layout Guide: Modern Web Design Made Simple | FlashImagePreview.art</title>
+    <meta name="description" content="Master CSS Grid Layout with practical examples and real-world applications. Learn responsive grid techniques for modern web design and flash image galleries.">
+    <meta name="keywords" content="CSS grid layout, CSS grid tutorial, responsive web design, modern CSS, web layout techniques">
+    <link rel="canonical" href="https://flashimagepreview.art/blog/css-grid-layout-guide/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <script defer data-domain="flashimagepreview.art" src="https://click.pageview.click/js/script.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <nav class="nav-container">
+            <div class="nav-logo">
+                <a href="/">
+                    <img src="/assets/img/logo.png" alt="Flash Image Preview Logo" width="40" height="40">
+                    <span>FlashImagePreview.art</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/games/">Games</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/tutorials/">Tutorials</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="blog-post">
+        <article class="container">
+            <header class="post-header">
+                <div class="post-meta">
+                    <span class="category">CSS</span>
+                    <time datetime="2025-08-29">August 29, 2025</time>
+                    <span class="read-time">6 min read</span>
+                </div>
+                <h1>CSS Grid Layout Guide: Modern Web Design Made Simple</h1>
+                <p class="post-subtitle">Create complex, responsive layouts with ease using CSS Grid's powerful features</p>
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=400&fit=crop" alt="CSS Grid layout examples on computer screen" style="width:100%;border-radius:8px;margin:2rem 0;">
+            </header>
+
+            <div class="post-content">
+                <p>CSS Grid Layout has revolutionized how we approach web design, offering unprecedented control over complex layouts with clean, semantic code. Whether you're creating image galleries, dashboard layouts, or responsive designs, CSS Grid provides the tools to build exactly what you envision.</p>
+
+                <h2>Getting Started with CSS Grid</h2>
+
+                <h3>Basic Grid Container:</h3>
+                <pre><code>.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 20px;
+}</code></pre>
+
+                <h3>Grid Items:</h3>
+                <pre><code>.grid-item {
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+.featured-item {
+    grid-column: span 2;
+    grid-row: span 2;
+}</code></pre>
+
+                <h2>Image Gallery with CSS Grid</h2>
+
+                <p>Perfect for flash image preview galleries:</p>
+
+                <pre><code>.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    padding: 20px;
+}
+
+.gallery-item {
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}</code></pre>
+
+                <h2>Responsive Grid Layouts</h2>
+
+                <h3>Mobile-First Approach:</h3>
+                <pre><code>/* Mobile: Single column */
+.responsive-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+/* Tablet: Two columns */
+@media (min-width: 768px) {
+    .responsive-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Desktop: Three columns */
+@media (min-width: 1024px) {
+    .responsive-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+}</code></pre>
+
+                <div class="video-container" style="margin: 2rem 0;">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/EiNiSFIPIQE" frameborder="0" allowfullscreen style="max-width:100%;border-radius:8px;"></iframe>
+                    <p><em>Complete CSS Grid tutorial showing how to build responsive layouts and image galleries from scratch using modern CSS Grid techniques.</em></p>
+                </div>
+
+                <h2>Advanced Grid Techniques</h2>
+
+                <h3>Named Grid Lines:</h3>
+                <pre><code>.advanced-grid {
+    display: grid;
+    grid-template-columns: [sidebar-start] 250px [sidebar-end main-start] 1fr [main-end];
+    grid-template-rows: [header-start] 80px [header-end content-start] 1fr [content-end];
+    gap: 20px;
+    height: 100vh;
+}
+
+.header {
+    grid-column: sidebar-start / main-end;
+    grid-row: header-start / header-end;
+}
+
+.sidebar {
+    grid-column: sidebar-start / sidebar-end;
+    grid-row: content-start / content-end;
+}
+
+.main-content {
+    grid-column: main-start / main-end;
+    grid-row: content-start / content-end;
+}</code></pre>
+
+                <h3>Grid Areas:</h3>
+                <pre><code>.layout-grid {
+    display: grid;
+    grid-template-areas:
+        "header header header"
+        "sidebar main aside"
+        "footer footer footer";
+    grid-template-columns: 200px 1fr 200px;
+    grid-template-rows: 80px 1fr 60px;
+    min-height: 100vh;
+    gap: 20px;
+}
+
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.aside { grid-area: aside; }
+.footer { grid-area: footer; }</code></pre>
+
+                <h2>Practical Examples</h2>
+
+                <h3>Card Layout for Flash Previews:</h3>
+                <pre><code>.flash-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    padding: 24px;
+}
+
+.preview-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.preview-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}</code></pre>
+
+                <p>CSS Grid Layout provides the perfect foundation for creating dynamic, responsive layouts that adapt to any screen size while maintaining clean, semantic code.</p>
+
+                <div class="call-to-action" style="background:#f8f9fa;padding:2rem;border-radius:8px;margin:2rem 0;">
+                    <h3>Apply Grid Layouts to Flash Galleries</h3>
+                    <p>Use these CSS Grid techniques in your flash image galleries. Our <a href="/tools/">gallery creation tools</a> generate CSS Grid-based layouts automatically.</p>
+                    <a href="/tools/gallery-creator/" class="btn-primary">Create Grid Gallery</a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CSS Guides</h4>
+                    <ul>
+                        <li><a href="/blog/css-grid-layout-guide/">CSS Grid Layout</a></li>
+                        <li><a href="/blog/web-animation-trends-2025/">Web Animation Trends</a></li>
+                        <li><a href="/blog/mobile-responsive-design-2025/">Mobile Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/tools/gallery-creator/">Gallery Creator</a></li>
+                        <li><a href="/tools/flash-generator/">Flash Generator</a></li>
+                        <li><a href="/tools/preview-maker/">Preview Maker</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="/tutorials/">Tutorials</a></li>
+                        <li><a href="/about/">About</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FlashImagePreview.art. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>
