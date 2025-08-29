@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+
+# Important pages
+Allow: /about/
+Allow: /contact/
+Allow: /blog/
+Allow: /tools/
+Allow: /games/
+Allow: /tutorials/
+
+# Legal pages
+Allow: /privacy-policy/
+Allow: /terms-of-service/
+
+# Assets
+Allow: /assets/
+
+# Sitemaps
+Sitemap: https://flashimagepreview.art/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1
