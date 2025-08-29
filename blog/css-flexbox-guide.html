@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Flexbox Guide: Master Flexible Layouts | FlashImagePreview.art</title>
+    <meta name="description" content="Master CSS Flexbox with practical examples. Learn flex properties, alignment, and responsive layout techniques for modern web design.">
+    <meta name="keywords" content="CSS flexbox, flexible layouts, CSS layout, flexbox tutorial, responsive design, modern CSS">
+    <link rel="canonical" href="https://flashimagepreview.art/blog/css-flexbox-guide/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <script defer data-domain="flashimagepreview.art" src="https://click.pageview.click/js/script.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <nav class="nav-container">
+            <div class="nav-logo">
+                <a href="/">
+                    <img src="/assets/img/logo.png" alt="Flash Image Preview Logo" width="40" height="40">
+                    <span>FlashImagePreview.art</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/games/">Games</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/tutorials/">Tutorials</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="blog-post">
+        <article class="container">
+            <header class="post-header">
+                <div class="post-meta">
+                    <span class="category">CSS</span>
+                    <time datetime="2025-08-29">August 29, 2025</time>
+                    <span class="read-time">4 min read</span>
+                </div>
+                <h1>CSS Flexbox Guide: Master Flexible Layouts</h1>
+                <p class="post-subtitle">Essential flexbox techniques for modern responsive web design</p>
+            </header>
+
+            <div class="post-content">
+                <p>CSS Flexbox simplifies complex layout challenges with intuitive properties for alignment, distribution, and responsive design. Master these essential flexbox techniques for efficient web development.</p>
+
+                <h2>Flexbox Basics</h2>
+
+                <h3>Container Properties:</h3>
+                <pre><code>.flex-container {
+  display: flex;
+  flex-direction: row; /* row, column, row-reverse, column-reverse */
+  flex-wrap: wrap; /* nowrap, wrap, wrap-reverse */
+  justify-content: center; /* flex-start, center, space-between, space-around */
+  align-items: center; /* flex-start, center, stretch, baseline */
+  gap: 1rem; /* Spacing between items */
+}</code></pre>
+
+                <h3>Item Properties:</h3>
+                <pre><code>.flex-item {
+  flex-grow: 1; /* Ability to grow */
+  flex-shrink: 1; /* Ability to shrink */
+  flex-basis: auto; /* Initial size */
+  align-self: center; /* Override container alignment */
+  order: 0; /* Visual order */
+}</code></pre>
+
+                <h2>Common Layout Patterns</h2>
+
+                <h3>Centered Content:</h3>
+                <pre><code>.center-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}</code></pre>
+
+                <h3>Navigation Bar:</h3>
+                <pre><code>.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}</code></pre>
+
+                <h3>Card Layout:</h3>
+                <pre><code>.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.card {
+  flex: 1 1 300px; /* grow, shrink, basis */
+  min-width: 250px;
+}</code></pre>
+
+                <div class="video-container" style="margin: 2rem 0;">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/u044iM9xsWU" frameborder="0" allowfullscreen style="max-width:100%;border-radius:8px;"></iframe>
+                    <p><em>Comprehensive CSS Flexbox tutorial with practical examples and real-world layout solutions.</em></p>
+                </div>
+
+                <h2>Responsive Flexbox</h2>
+
+                <h3>Mobile-First Approach:</h3>
+                <pre><code>/* Mobile: Stack vertically */
+.flex-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Tablet: Two columns */
+@media (min-width: 768px) {
+  .flex-layout {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  .flex-item {
+    flex: 1 1 45%;
+  }
+}
+
+/* Desktop: Full row layout */
+@media (min-width: 1024px) {
+  .flex-item {
+    flex: 1;
+  }
+}</code></pre>
+
+                <h2>Advanced Flexbox Techniques</h2>
+
+                <h3>Equal Height Columns:</h3>
+                <pre><code>.equal-height-container {
+  display: flex;
+  align-items: stretch; /* Default behavior */
+}
+
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.column-content {
+  flex-grow: 1;
+}</code></pre>
+
+                <h3>Sticky Footer:</h3>
+                <pre><code>body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-grow: 1;
+}
+
+footer {
+  margin-top: auto;
+}</code></pre>
+
+                <div class="call-to-action" style="background:#f8f9fa;padding:2rem;border-radius:8px;margin:2rem 0;">
+                    <h3>Use Flexbox in Flash Galleries</h3>
+                    <p>Apply flexbox layouts to your flash image galleries. Our <a href="/tools/">layout tools</a> generate flexible, responsive designs automatically.</p>
+                    <a href="/tools/layout-generator/" class="btn-primary">Generate Layout</a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CSS Layout</h4>
+                    <ul>
+                        <li><a href="/blog/css-flexbox-guide/">CSS Flexbox</a></li>
+                        <li><a href="/blog/css-grid-layout-guide/">CSS Grid</a></li>
+                        <li><a href="/blog/mobile-responsive-design-2025/">Responsive Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/tools/layout-generator/">Layout Generator</a></li>
+                        <li><a href="/tools/gallery-creator/">Gallery Creator</a></li>
+                        <li><a href="/tools/flash-generator/">Flash Generator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="/tutorials/">Tutorials</a></li>
+                        <li><a href="/about/">About</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FlashImagePreview.art. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>
