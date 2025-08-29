@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Theory in Web Design: Psychology & Application Guide | FlashImagePreview.art</title>
+    <meta name="description" content="Master color theory for web design. Learn color psychology, accessibility, and practical application techniques for creating visually appealing websites.">
+    <meta name="keywords" content="color theory web design, color psychology, web colors, color accessibility, design colors">
+    <link rel="canonical" href="https://flashimagepreview.art/blog/color-theory-web-design/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <script defer data-domain="flashimagepreview.art" src="https://click.pageview.click/js/script.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <nav class="nav-container">
+            <div class="nav-logo">
+                <a href="/">
+                    <img src="/assets/img/logo.png" alt="Flash Image Preview Logo" width="40" height="40">
+                    <span>FlashImagePreview.art</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/games/">Games</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/tutorials/">Tutorials</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="blog-post">
+        <article class="container">
+            <header class="post-header">
+                <div class="post-meta">
+                    <span class="category">Design</span>
+                    <time datetime="2025-08-29">August 29, 2025</time>
+                    <span class="read-time">5 min read</span>
+                </div>
+                <h1>Color Theory in Web Design: Psychology & Application Guide</h1>
+                <p class="post-subtitle">Harness the power of color psychology to create compelling and accessible web experiences</p>
+                <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800&h=400&fit=crop" alt="Color wheel and palette design tools" style="width:100%;border-radius:8px;margin:2rem 0;">
+            </header>
+
+            <div class="post-content">
+                <p>Color is one of the most powerful tools in web design, influencing user emotions, behavior, and accessibility. Understanding color theory helps create designs that not only look great but also function effectively for all users.</p>
+
+                <h2>Color Psychology in Web Design</h2>
+
+                <h3>Primary Color Meanings:</h3>
+                <ul>
+                    <li><strong>Blue:</strong> Trust, professionalism, security (banks, tech)</li>
+                    <li><strong>Red:</strong> Energy, urgency, passion (sales, entertainment)</li>
+                    <li><strong>Green:</strong> Growth, nature, success (finance, health)</li>
+                    <li><strong>Orange:</strong> Creativity, enthusiasm, warmth (creative, food)</li>
+                    <li><strong>Purple:</strong> Luxury, creativity, mystery (premium brands)</li>
+                    <li><strong>Yellow:</strong> Optimism, attention, caution (warnings, highlights)</li>
+                </ul>
+
+                <h2>Color Harmony Principles</h2>
+
+                <h3>Classic Color Schemes:</h3>
+
+                <h4>Complementary Colors:</h4>
+                <pre><code>/* Blue and Orange */
+:root {
+  --primary-blue: #007bff;
+  --accent-orange: #ff6b35;
+  --neutral-gray: #f8f9fa;
+}</code></pre>
+
+                <h4>Analogous Colors:</h4>
+                <pre><code>/* Blue, Blue-Green, Green */
+:root {
+  --primary: #007bff;
+  --secondary: #20c997;
+  --tertiary: #28a745;
+}</code></pre>
+
+                <h4>Triadic Colors:</h4>
+                <pre><code>/* Red, Yellow, Blue */
+:root {
+  --red: #dc3545;
+  --yellow: #ffc107;
+  --blue: #007bff;
+}</code></pre>
+
+                <h2>Accessibility and Color</h2>
+
+                <h3>WCAG Color Contrast Requirements:</h3>
+                <ul>
+                    <li><strong>AA Standard:</strong> 4.5:1 for normal text</li>
+                    <li><strong>AA Large Text:</strong> 3:1 for text 18pt+ or 14pt+ bold</li>
+                    <li><strong>AAA Standard:</strong> 7:1 for enhanced accessibility</li>
+                </ul>
+
+                <h3>Accessible Color Implementation:</h3>
+                <pre><code>/* High contrast color scheme */
+.accessible-colors {
+  --text-primary: #212529;    /* 16.59:1 contrast on white */
+  --text-secondary: #6c757d;  /* 4.52:1 contrast on white */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --accent: #0d6efd;          /* 4.54:1 contrast on white */
+}
+
+/* Focus indicators with high contrast */
+.focusable:focus {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}</code></pre>
+
+                <div class="video-container" style="margin: 2rem 0;">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/UWwNIMHFdW4" frameborder="0" allowfullscreen style="max-width:100%;border-radius:8px;"></iframe>
+                    <p><em>Comprehensive guide to color theory application in web design, covering psychology, accessibility, and practical implementation techniques.</em></p>
+                </div>
+
+                <h2>Creating Effective Color Palettes</h2>
+
+                <h3>60-30-10 Rule:</h3>
+                <ul>
+                    <li><strong>60% Dominant Color:</strong> Primary background/neutral</li>
+                    <li><strong>30% Secondary Color:</strong> Supporting elements</li>
+                    <li><strong>10% Accent Color:</strong> Calls-to-action, highlights</li>
+                </ul>
+
+                <h3>Palette Implementation:</h3>
+                <pre><code>:root {
+  /* 60% - Dominant neutral */
+  --bg-primary: #f8f9fa;
+  --bg-secondary: #e9ecef;
+  
+  /* 30% - Secondary brand color */
+  --brand-secondary: #6f42c1;
+  --brand-light: #e7d9ff;
+  
+  /* 10% - Accent for actions */
+  --accent-primary: #007bff;
+  --accent-hover: #0056b3;
+}</code></pre>
+
+                <h2>Color in Dark Mode</h2>
+
+                <h3>Dark Mode Color Strategy:</h3>
+                <pre><code>/* Light mode colors */
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --accent: #007bff;
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --text-primary: #ffffff;
+    --text-secondary: #adb5bd;
+    --accent: #66b3ff;  /* Lighter for better contrast */
+  }
+}</code></pre>
+
+                <h2>Brand Color Application</h2>
+
+                <h3>Brand Color System:</h3>
+                <ul>
+                    <li><strong>Primary Brand Color:</strong> Logo, main CTAs</li>
+                    <li><strong>Secondary Brand Color:</strong> Supporting elements</li>
+                    <li><strong>Neutral Colors:</strong> Text, backgrounds</li>
+                    <li><strong>Functional Colors:</strong> Success, warning, error</li>
+                </ul>
+
+                <h3>Functional Color Palette:</h3>
+                <pre><code>:root {
+  /* Functional colors */
+  --success: #28a745;
+  --success-bg: #d4edda;
+  --warning: #ffc107;
+  --warning-bg: #fff3cd;
+  --error: #dc3545;
+  --error-bg: #f8d7da;
+  --info: #17a2b8;
+  --info-bg: #d1ecf1;
+}</code></pre>
+
+                <h2>Cultural Color Considerations</h2>
+
+                <h3>Global Color Meanings:</h3>
+                <ul>
+                    <li><strong>Red:</strong> Luck in China, danger in Western cultures</li>
+                    <li><strong>White:</strong> Purity in West, mourning in parts of Asia</li>
+                    <li><strong>Green:</strong> Nature globally, but sacred in Islam</li>
+                    <li><strong>Blue:</strong> Generally trusted worldwide</li>
+                </ul>
+
+                <h2>Tools for Color Selection</h2>
+
+                <h3>Recommended Color Tools:</h3>
+                <ul>
+                    <li><strong>Adobe Color:</strong> Professional color wheel</li>
+                    <li><strong>Coolors.co:</strong> Palette generator</li>
+                    <li><strong>WebAIM Contrast Checker:</strong> Accessibility testing</li>
+                    <li><strong>Material Design Colors:</strong> Google's system</li>
+                </ul>
+
+                <h2>Testing Color Choices</h2>
+
+                <h3>Color Testing Checklist:</h3>
+                <ul>
+                    <li><strong>Contrast ratios:</strong> Meet WCAG guidelines</li>
+                    <li><strong>Color blindness:</strong> Test with simulators</li>
+                    <li><strong>Different screens:</strong> Various monitors and devices</li>
+                    <li><strong>Brand consistency:</strong> Across all touchpoints</li>
+                </ul>
+
+                <div class="call-to-action" style="background:#f8f9fa;padding:2rem;border-radius:8px;margin:2rem 0;">
+                    <h3>Apply Color Theory to Flash Galleries</h3>
+                    <p>Create visually stunning flash galleries using proper color theory. Our <a href="/tools/">design tools</a> include color palette generators and accessibility checkers.</p>
+                    <a href="/tools/color-palette-generator/" class="btn-primary">Generate Colors</a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Design Theory</h4>
+                    <ul>
+                        <li><a href="/blog/color-theory-web-design/">Color Theory</a></li>
+                        <li><a href="/blog/typography-web-design-2025/">Typography</a></li>
+                        <li><a href="/blog/ui-ux-design-trends-2025/">UI/UX Trends</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/tools/color-palette-generator/">Color Generator</a></li>
+                        <li><a href="/tools/gallery-creator/">Gallery Creator</a></li>
+                        <li><a href="/tools/flash-generator/">Flash Generator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="/tutorials/">Tutorials</a></li>
+                        <li><a href="/about/">About</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FlashImagePreview.art. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>

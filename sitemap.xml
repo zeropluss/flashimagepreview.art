@@ -62,8 +62,68 @@
    </url>
    <url>
       <loc>https://flashimagepreview.art/tutorials/</loc>
-      <lastmod>2024-12-28</lastmod>
+      <lastmod>2025-08-29</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
+   </url>
+   <url>
+      <loc>https://flashimagepreview.art/blog/flash-photography-techniques-2025/</loc>
+      <lastmod>2025-08-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+   </url>
+   <url>
+      <loc>https://flashimagepreview.art/blog/web-animation-trends-2025/</loc>
+      <lastmod>2025-08-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+   </url>
+   <url>
+      <loc>https://flashimagepreview.art/blog/image-optimization-guide-2025/</loc>
+      <lastmod>2025-08-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+   </url>
+   <url>
+      <loc>https://flashimagepreview.art/blog/mobile-responsive-design-2025/</loc>
+      <lastmod>2025-08-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+   </url>
+   <url>
+      <loc>https://flashimagepreview.art/blog/studio-flash-setup-beginners/</loc>
+      <lastmod>2025-08-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+   </url>
+   <url>
+      <loc>https://flashimagepreview.art/blog/css-grid-layout-guide/</loc>
+      <lastmod>2025-08-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.6</priority>
+   </url>
+   <url>
+      <loc>https://flashimagepreview.art/blog/javascript-animation-libraries/</loc>
+      <lastmod>2025-08-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.6</priority>
+   </url>
+   <url>
+      <loc>https://flashimagepreview.art/blog/web-performance-optimization-tips/</loc>
+      <lastmod>2025-08-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.6</priority>
+   </url>
+   <url>
+      <loc>https://flashimagepreview.art/blog/typography-web-design-2025/</loc>
+      <lastmod>2025-08-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.6</priority>
+   </url>
+   <url>
+      <loc>https://flashimagepreview.art/blog/ui-ux-design-trends-2025/</loc>
+      <lastmod>2025-08-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.6</priority>
    </url>
 </urlset>
